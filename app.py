@@ -89,10 +89,13 @@ def gradcam(model: tf.keras.Model, image_tensor: tf.Tensor) -> np.ndarray | None
 
 
 def overlay(image: Image.Image, heatmap: np.ndarray) -> Image.Image:
-    import cv2
+    from matplotlib import colormaps
+
     base = np.asarray(image.convert("RGB").resize(IMAGE_SIZE))
-    colored = cv2.applyColorMap(np.uint8(255 * heatmap), cv2.COLORMAP_JET)[:, :, ::-1]
-    return Image.fromarray(np.uint8(0.55 * base + 0.45 * colored))
+    normalized = np.clip(np.asarray(heatmap, dtype=np.float32), 0.0, 1.0)
+    colored = (colormaps["jet"](normalized)[..., :3] * 255).astype(np.uint8)
+    blended = np.clip(0.55 * base + 0.45 * colored, 0, 255).astype(np.uint8)
+    return Image.fromarray(blended)
 
 
 def metric_value(metrics: dict, key: str) -> str:
