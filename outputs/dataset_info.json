@@ -1,0 +1,20 @@
+{
+  "total_images": 5856,
+  "class_distribution": {
+    "NORMAL": 1583,
+    "PNEUMONIA": 4273
+  },
+  "corrupt_images": 0,
+  "duplicate_files": 32,
+  "image_size_min": [
+    384,
+    127
+  ],
+  "image_size_max": [
+    2916,
+    2713
+  ],
+  "train_images": 4172,
+  "validation_images": 1044,
+  "dataset_source": "hf-vision/chest-xray-pneumonia"
+}
